@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      color: #333;
+    }
+
+    /* Navbar */
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      background: url("banner.png") center/cover no-repeat;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      flex-direction: column;
+      padding: 20px;
+      margin-top: 60px;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      font-weight: bold;
+    }
+
+    .hero p {
+      margin: 10px 0;
+    }
+
+    .hero button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      background: #f59e0b;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Section */
+    .section {
+      background: white;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 10px;
+      width: 85%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .section h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    /* Form Booking */
+    .form-booking {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .form-booking input, .form-booking select {
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 100%;
+    }
+
+    .form-booking button {
+      grid-column: span 2;
+      background: #111827;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Layanan */
+    .layanan {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .layanan div {
+      flex: 1;
+      min-width: 200px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Armada */
+    .armada {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .armada .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .armada img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .armada .card p {
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .armada .card h4 {
+      margin: 10px;
+    }
+
+    /* Testimoni */
+    .testimoni {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .testimoni blockquote {
+      flex: 1;
+      min-width: 200px;
+      background: #fff;
+      padding: 15px;
+      border-left: 5px solid #f59e0b;
+      border-radius: 8px;
+      font-style: italic;
+    }
+
+    /* Kontak */
+    .kontak {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .kontak form input, .kontak form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .kontak form button {
+      background: #111827;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    iframe {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* Footer */
+    footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    footer .social {
+      margin-top: 10px;
+    }
+
+    footer .social a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>RentalMobil</h1>
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#booking">Booking</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#armada">Armada</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="beranda" class="hero">
+    <h2>Sewa Mobil Mudah, Cepat & Terpercaya</h2>
+    <p>Armada Lengkap, Harga Terjangkau, Layanan Profesional 24 Jam</p>
+    <button>Pesan Sekarang</button>
+  </section>
+
+  <!-- Form Booking -->
+  <section id="booking" class="section">
+    <h3>Form Booking</h3>
+    <div class="form-booking">
+      <input type="date" placeholder="Tanggal Mulai">
+      <input type="date" placeholder="Tanggal Selesai">
+      <input type="text" placeholder="Lokasi Jemput">
+      <select>
+        <option>Pilih Mobil...</option>
+        <option>Toyota Avanza</option>
+        <option>Toyota Innova</option>
+        <option>Toyota Fortuner</option>
+        <option>Toyota Alphard</option>
+      </select>
+      <button>Booking Sekarang</button>
+    </div>
+  </section>
+
+  <!-- Layanan -->
+  <section id="layanan" class="section">
+    <h3>Layanan Kami</h3>
+    <div class="layanan">
+      <div><h4>Sewa Harian</h4><p>Nikmati fleksibilitas sewa mobil per hari untuk kebutuhan perjalanan singkat Anda.</p></div>
+      <div><h4>Sewa Bulanan</h4><p>Pilihan tepat untuk kebutuhan transportasi jangka panjang dengan harga lebih hemat.</p></div>
+      <div><h4>Dengan Sopir</h4><p>Sopir berpengalaman siap mengantar perjalanan Anda dengan aman dan nyaman.</p></div>
+    </div>
+  </section>
+
+  <!-- Armada Mobil -->
+  <section id="armada" class="section">
+    <h3>Armada Mobil</h3>
+    <div class="armada">
+      <div class="card">
+        <img src="Avanza.png" alt="Avanza">
+        <h4>Toyota Avanza</h4>
+        <p>Mulai Rp 350.000/hari</p>
+      </div>
+      <div class="card">
+        <img src="innova.png" alt="Innova">
+        <h4>Toyota Innova</h4>
+        <p>Mulai Rp 500.000/hari</p>
+      </div>
+      <div class="card">
+        <img src="Fortuner.png" alt="Fortuner">
+        <h4>Toyota Fortuner</h4>
+        <p>Mulai Rp 900.000/hari</p>
+      </div>
+      <div class="card">
+        <img src="alphard.png" alt="Alphard.png">
+        <h4>Toyota Alphard</h4>
+        <p>Mulai Rp 1.500.000/hari</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section id="testimoni" class="section">
+    <h3>Testimoni Pelanggan</h3>
+    <div class="testimoni">
+      <blockquote>"Pelayanan cepat, mobil bersih dan harga sesuai kantong. Sangat puas!" - <b>Budi, Jakarta</b></blockquote>
+      <blockquote>"Sopir ramah dan profesional. Perjalanan jadi lebih nyaman." - <b>Sinta, Bandung</b></blockquote>
+      <blockquote>"Armada lengkap dan kondisi mobil prima. Recommended banget!" - <b>Andi, Surabaya</b></blockquote>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="kontak" class="section">
+    <h3>Kontak & Lokasi</h3>
+    <div class="kontak">
+      <form>
+        <input type="text" placeholder="Nama">
+        <input type="email" placeholder="Email">
+        <textarea rows="5" placeholder="Pesan"></textarea>
+        <button>Kirim Pesan</button>
+      </form>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.938055732872!2d110.40911121431903!3d-7.782896994399537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a578c57ad82a7%3A0x5027a76e3569ad0!2sYogyakarta!5e0!3m2!1sen!2sid!4v1632576781324!5m2!1sen!2sid" height="250" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 RentalMobil. All rights reserved.</p>
+    <div class="social">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-whatsapp"></i>
+    </div>
+  </footer>
+
+</body>
+</html>
